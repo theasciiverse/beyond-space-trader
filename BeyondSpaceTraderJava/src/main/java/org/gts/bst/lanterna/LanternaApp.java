@@ -15,11 +15,14 @@ import com.googlecode.lanterna.gui2.dialogs.ActionListDialog;
 import com.googlecode.lanterna.gui2.dialogs.ActionListDialogBuilder;
 import com.googlecode.lanterna.gui2.dialogs.FileDialog;
 import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
+import java.util.logging.LogManager;
 import org.gts.bst.audio.SampledSound;
 import org.gts.bst.difficulty.Difficulty;
 import org.gts.bst.presenter.MainPresenter;
@@ -47,13 +50,17 @@ public final class LanternaApp {
   }
 
   public static void main(String[] args) throws IOException {
+    if(System.getenv("LOG_LEVEL") == null) {
+      // The log goes to stderr, which is the screen of the game.
+      LogManager.getLogManager().reset();
+    }
     Locale locale = languageFrom(args);
     if(locale != null) {
       // The texts are loaded once at startup, so the language is chosen before Strings.
       Locale.setDefault(locale);
     }
     createDirectories();
-    Screen screen = new DefaultTerminalFactory().createScreen();
+    Screen screen = new TerminalScreen(terminal());
     screen.startScreen();
     try {
       MultiWindowTextGUI gui = new MultiWindowTextGUI(screen);
@@ -117,6 +124,13 @@ public final class LanternaApp {
       }
     }
     return false;
+  }
+
+  /** The terminal the game was started in, never a Swing window. */
+  private static Terminal terminal() throws IOException {
+    return LauncherTerminal.available()
+        ? new LauncherTerminal()
+        : new DefaultTerminalFactory().setForceTextTerminal(true).createTerminal();
   }
 
   private static void createDirectories() {

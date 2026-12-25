@@ -66,10 +66,13 @@ public record ShipArtFile(String name, String color, List<int[]> cells, boolean 
 
   /**
    * The path of a definition file: the first candidate that exists, or the first
-   * one whose folder exists (so saving also lands next to the repository).
+   * one whose folder exists (so saving also lands next to the repository). A
+   * packaged game runs in the player's own folder: {@code bst.ships} names the
+   * folder of the art that came with it.
    */
   public static java.nio.file.Path resolve(String fileName) {
-    String[] candidates = {"ships/" + fileName, "../ships/" + fileName, "BeyondSpaceTraderJava/ships/" + fileName};
+    String[] candidates = {"ships/" + fileName, "../ships/" + fileName, "BeyondSpaceTraderJava/ships/" + fileName,
+        System.getProperty("bst.ships", "ships") + "/" + fileName};
     for(String candidate : candidates) {
       if(new File(candidate).isFile()) {
         return java.nio.file.Path.of(candidate);
