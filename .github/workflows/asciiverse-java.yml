@@ -38,7 +38,7 @@ jobs:
         with:
           distribution: corretto
           java-version: ${{ matrix.java }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Play, and load the save with the full package
