@@ -45,7 +45,7 @@ jobs:
         run: mvn -B -ntp -Dexec.skip=true test
       - name: Build
         run: sh asciiverse/build.sh jar
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: jar
           path: out/beyond-space-trader.jar
@@ -55,7 +55,7 @@ jobs:
           mkdir -p dist
           tar -czf "dist/$ID-java.tar.gz" -C stage-java .
           ls -la dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: archive-java
           path: dist/*
@@ -127,7 +127,7 @@ jobs:
             tar -czf "dist/$ID-${{ matrix.target }}.tar.gz" -C stage .
           fi
           ls -la dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: archive-${{ matrix.target }}
           path: dist/*
