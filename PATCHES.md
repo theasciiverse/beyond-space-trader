@@ -35,7 +35,8 @@ screenshots, and the hull and shield labels in the player's language).
   more than upstream's, `jdk.unsupported`. Without it Lanterna never hears that
   the window has a new size.
 - Upstream's workflows are removed on this branch: its release workflow starts
-  on tags like ours and publishes elsewhere.
+  on tags like ours and publishes elsewhere. Its Dependabot settings too:
+  library updates come with upstream's versions.
 - `asciiverse/build.sh` (new): one jar for every platform, and per platform a
   folder with the launcher, the jar, the ship art and a small Java runtime.
 - `asciiverse/beyond-space-trader.sh` (new): the launcher.

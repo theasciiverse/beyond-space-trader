@@ -6,8 +6,8 @@
 # Tags look like v0.2.0-av.1: upstream's version, then our packaging
 # release. The jar is built and tested once; each target gets its own Java
 # runtime, made by jlink on a machine of that kind (PATCHES.md). One more
-# archive, beyond-space-trader-java.tar.gz, has no runtime: for Linux and macOS with a
-# Java 17 or newer.
+# archive, beyond-space-trader-java.tar.gz, has no runtime: for Linux and
+# macOS with a Java 17 or newer.
 
 name: asciiverse-release
 
