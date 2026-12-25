@@ -43,6 +43,13 @@ mouse = false
 glyphs = ["braille"]
 system_deps = ["libasound2"]
 
+# beyond-space-trader-java.tar.gz, for machines that have Java; without jsound it plays,
+# but silently
+[java]
+min = 17
+modules = ["java.base", "java.desktop", "java.logging", "jdk.unsupported"]
+libraries = ["jsound"]
+
 # 100x30, asciiverse/record-preview.sh: a first cargo, a trip and a pirate
 [media]
 cast = "asciiverse/beyond-space-trader.cast"
