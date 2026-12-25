@@ -95,7 +95,7 @@ jobs:
           echo "${{ matrix.sha256 }}  jdk.zip" | sha256sum -c
           7z x -bso0 -ojdk jdk.zip
           echo "JAVA_HOME=$(cygpath -w "$RUNNER_TEMP"/jdk/*)" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: jar
           path: out
@@ -136,7 +136,7 @@ jobs:
     needs: [build]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           pattern: archive-*
