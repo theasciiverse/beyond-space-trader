@@ -1,0 +1,52 @@
+schema_version = 1
+id = "beyond-space-trader"
+kind = "game"
+title = "Beyond Space Trader"
+description = "One small ship, 1,000 credits and a galaxy that buys low and shoots first. Trade, take on quests, outfly pirates and police, and retire to a moon of your own."
+year = 2026
+license = "GPL-3.0-or-later"
+repo = "theasciiverse/beyond-space-trader"
+provenance = "Pieter Spronck wrote Space Trader for the Palm in 2002; Jay French brought it to Windows in 2005, and Aviv Eyal and others to Java. Antonio Vázquez Araujo put that version in the terminal in September 2026, with every ship drawn in characters."
+changes = "PATCHES.md"
+topics = ["space", "trading", "pirates", "quests", "economy", "palm os", "remake", "turn-based", "sound", "java", "spanish"]
+genre = "trading"
+new = true
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# v0.2.0 (October 14, 2026) and two changes after it; PATCHES.md in
+# theasciiverse/beyond-space-trader
+[upstream]
+name = "Antonio Vázquez Araujo"
+url = "https://antoniovazquezaraujo.github.io/beyond-space-trader/"
+git = "https://github.com/antoniovazquezaraujo/beyond-space-trader"
+
+# saves, high scores and settings in $XDG_STATE_HOME/beyond-space-trader;
+# --lang es plays in Spanish, --mute without sound; brings its own Java runtime
+[exec]
+game = "beyond-space-trader"
+args = []
+
+# its own limit is 60x15; at 80x24 every panel fits, and below 120 columns a
+# list panel covers the chart
+[min_terminal]
+cols = 80
+rows = 24
+
+# plays silently without ALSA
+[requires]
+utf8 = true
+color = "256"
+mouse = false
+glyphs = ["braille"]
+system_deps = ["libasound2"]
+
+# 100x30, asciiverse/record-preview.sh: a first cargo, a trip and a pirate
+[media]
+cast = "asciiverse/beyond-space-trader.cast"
+thumbnail_at = 26.0
+
+[release]
+source = "github"
