@@ -29,3 +29,9 @@ Thumbs.db
 # Runtime directories created next to the working directory
 data/
 custom/
+
+# Asciiverse packaging
+out/
+stage/
+stage-java/
+__pycache__/
