@@ -1,5 +1,5 @@
-# Installs a release through av and starts it on the six machines hub's smoke
-# test uses, before the title is in the public catalog. Afterwards hub's own
+# Installs a release through av and starts it on the same six machines as hub's
+# smoke test, before the title is in the public catalog. Afterwards hub's own
 # smoke workflow does this. By hand: -f tag=v0.2.0-av.1
 
 name: asciiverse-smoke

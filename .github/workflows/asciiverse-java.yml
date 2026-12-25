@@ -1,5 +1,5 @@
-# Tests the package without a Java runtime, beyond-space-trader-java.tar.gz, of a release:
-# with several Javas and without one. Runs by hand, after a release. LeTrain's
+# Tests the package without a Java runtime, beyond-space-trader-java.tar.gz, of
+# a release: with several Javas and without one. By hand, after a release. LeTrain's
 # copy has more: a Mac without Java, and the distributions' headless ones; the
 # launcher is the same.
 
